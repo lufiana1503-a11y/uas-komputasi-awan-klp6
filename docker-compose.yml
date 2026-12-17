@@ -1,0 +1,73 @@
+services:
+  portal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: notaris-portal
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PORT: "5001"
+      HOST: "0.0.0.0"
+      DATA_DIR: "/app/data-app"
+    ports:
+      - "5001:5001"
+    volumes:
+      - portal_data:/app/data-app
+    depends_on:
+      nextcloud:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5001/health >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  db:
+    image: mariadb:11
+    container_name: notaris-nc-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: change_root_password_123
+      MARIADB_DATABASE: nextcloud
+      MARIADB_USER: nextcloud
+      MARIADB_PASSWORD: change_nc_password_123
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  nextcloud:
+    image: nextcloud:30-apache
+    container_name: notaris-nextcloud
+    restart: unless-stopped
+    ports:
+      - "8085:80"
+    environment:
+      MYSQL_HOST: db
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: change_nc_password_123
+      NEXTCLOUD_TRUSTED_DOMAINS: "localhost 127.0.0.1 192.168.1.104 100.115.49.71"
+    volumes:
+      - nextcloud_data:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1/status.php || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  portal_data:
+  db_data:
+  nextcloud_data:
