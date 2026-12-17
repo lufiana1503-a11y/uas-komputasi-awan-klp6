@@ -1,0 +1,17 @@
+=== trusted_domains ===
+localhost
+127.0.0.1
+100.115.49.71
+192.168.1.104
+
+=== Uji Host Terdaftar (100.115.49.71:8085) ===
+HTTP/1.1 200 OK
+Date: Thu, 17 Dec 2026 11:55:39 GMT
+Server: Apache/2.4.65 (Debian)
+Referrer-Policy: no-referrer
+X-Content-Type-Options: nosniff
+
+=== Uji Host Tidak Terdaftar (evil.example.com) ===
+	<h2>Access through untrusted domain</h2>
+		Please contact your administrator. If you are an administrator, edit the &quot;trusted_domains&quot; setting in config/config.php like the example in config.sample.php.	</p>
+		Further information how to configure this can be found in the <a href="https://docs.nextcloud.com/server/30/go.php?to=admin-trusted-domains" target="blank">documentation</a>.	</p>
