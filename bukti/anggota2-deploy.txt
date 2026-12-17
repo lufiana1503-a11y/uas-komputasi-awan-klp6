@@ -1,0 +1,8 @@
+=== docker compose ps ===
+NAME                IMAGE                            COMMAND                  SERVICE     CREATED          STATUS                    PORTS
+notaris-nc-db       mariadb:11                       "docker-entrypoint.s…"   db          42 minutes ago   Up 42 minutes (healthy)   3306/tcp
+notaris-nextcloud   nextcloud:30-apache              "/entrypoint.sh apac…"   nextcloud   38 minutes ago   Up 38 minutes (healthy)   0.0.0.0:8085->80/tcp, [::]:8085->80/tcp
+notaris-portal      uas-komputasi-awan-klp6-portal   "docker-entrypoint.s…"   portal      38 minutes ago   Up 36 minutes (healthy)   0.0.0.0:5001->5001/tcp, [::]:5001->5001/tcp
+
+=== curl /health ===
+{"status":"ok","nextcloud":"http://100.115.49.71:8085"}
